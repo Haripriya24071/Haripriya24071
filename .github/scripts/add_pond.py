@@ -147,13 +147,27 @@ def create_pond_background(size: Tuple[int, int]) -> Image.Image:
     return pond.resize((width, height), resample)
 
 
+POND_SIZE = (1024, 384)
+
+
+def _composite_koi_on_pond(bg: Image.Image, fg: Image.Image) -> Image.Image:
+    """Scale the square koi frame to fit the wide pond height and center it."""
+    target_h = bg.height
+    resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
+    fg_scaled = fg.resize((target_h, target_h), resample)
+    canvas = bg.copy()
+    offset_x = (bg.width - target_h) // 2
+    canvas.paste(fg_scaled, (offset_x, 0), fg_scaled)
+    return canvas
+
+
 def process_png(path: Path) -> None:
     if not path.exists():
         return
     with Image.open(path) as img:
         fg = img.convert("RGBA")
-        bg = create_pond_background(fg.size)
-        out = Image.alpha_composite(bg, fg)
+        bg = create_pond_background(POND_SIZE)
+        out = _composite_koi_on_pond(bg, fg)
         out.save(path, format="PNG")
 
 
@@ -161,7 +175,7 @@ def process_gif(path: Path) -> None:
     if not path.exists():
         return
     with Image.open(path) as img:
-        bg = create_pond_background(img.size)
+        bg = create_pond_background(POND_SIZE)
         frames = []
         durations = []
         loop = img.info.get("loop", 0)
@@ -170,11 +184,8 @@ def process_gif(path: Path) -> None:
             img.seek(frame_idx)
             durations.append(img.info.get("duration", 100))
             fg = img.convert("RGBA")
-            composited = Image.alpha_composite(bg, fg)
-            alpha = composited.getchannel("A")
-            p_frame = composited.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=255)
-            mask = Image.eval(alpha, lambda a: 255 if a < 128 else 0)
-            p_frame.paste(255, mask=mask)
+            composited = _composite_koi_on_pond(bg, fg)
+            p_frame = composited.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=256)
             frames.append(p_frame)
 
         if frames:
@@ -185,7 +196,6 @@ def process_gif(path: Path) -> None:
                 duration=durations,
                 loop=loop,
                 disposal=2,
-                transparency=255,
                 optimize=False,
             )
 
