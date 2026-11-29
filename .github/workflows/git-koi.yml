@@ -20,6 +20,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USER_NAME: "Haripriya24071"
 
+      - name: Add blue pond background
+        shell: bash
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 .github/scripts/add_pond.py
+
       - name: Commit and push
         shell: bash
         run: |
