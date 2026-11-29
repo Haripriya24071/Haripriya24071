@@ -19,11 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: yalongwastaken/git-koi@v1
+      - uses: yalongwastaken/git-koi@main
         with:
           output-dir: koi
-          size: 1024x256
-          scale: "1"
+          size: 512x256
+          scale: "2"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USER_NAME: "Haripriya24071"
