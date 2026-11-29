@@ -11,17 +11,24 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - uses: yalongwastaken/git-koi@main
+      - uses: yalongwastaken/git-koi@v1
+        with:
+          output-dir: koi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USER_NAME: "Haripriya24071"
 
       - name: Commit and push
+        shell: bash
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.gif *.png || true
-          git commit -m "Update git-koi image" || true
-          git push || true
+          git add koi/koi.gif koi/koi.png
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update git-koi image"
+          git push
