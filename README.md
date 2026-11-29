@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/sleeping-cat.png" alt="Sleeping Cat" width="100%" height="160" />
+<img src="assets/sleeping-cat.png" alt="Sleeping Cat" width="500" />
 
 <img src="https://capsule-render.vercel.app/api?type=venom&color=gradient&customColorList=0,2,2,5,30&height=200&section=header&text=Hari%20Priya&fontSize=70&fontColor=fff&animation=fadeIn&fontAlignY=40&desc=AI%20Engineer%20%E2%80%A2%20Builder%20%E2%80%A2%20Bangalore&descAlignY=62&descSize=18&stroke=FF2D78&strokeWidth=2" width="100%" />
 
