@@ -159,29 +159,12 @@ I like environments where I can **build, break things, learn quickly, and ship s
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Haripriya24071/Haripriya24071/main/koi/koi.gif" alt="Git Koi" width="100%" />
+<img src="https://raw.githubusercontent.com/Haripriya24071/Haripriya24071/main/koi/koi.gif" alt="Git Koi" width="50%" />
 
 </div>
-
-<br/>
-
----
-
-##  GitHub Contributions
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Haripriya24071&bg_color=0D0D0D&color=FF2D78&line=FF2D78&point=FFFFFF&area=true&hide_border=true" width="95%" />
-
-</div>
-
-<br/>
-
 ---
 
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,5,30&height=100&section=footer" width="100%" />
 
 <br/>
 
