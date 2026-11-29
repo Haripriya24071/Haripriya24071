@@ -143,12 +143,6 @@ def create_pond_background(size: Tuple[int, int]) -> Image.Image:
             col = rng.choice(leaf_colors)
             d_draw.ellipse([lx - lr, ly - lr, lx + lr, ly + lr], fill=col)
 
-    # Rounded-corner mask
-    mask = Image.new("L", (pw, ph), 0)
-    m_draw = ImageDraw.Draw(mask)
-    m_draw.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=radius, fill=255)
-    pond.putalpha(mask)
-
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
     return pond.resize((width, height), resample)
 
