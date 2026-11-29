@@ -16,8 +16,8 @@ jobs:
       - uses: yalongwastaken/git-koi@v1
         with:
           output-dir: koi
-          size: 768x256
-          scale: "2"
+          size: 1024x256
+          scale: "1"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USER_NAME: "Haripriya24071"
