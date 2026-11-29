@@ -1,58 +1,47 @@
-"""Composite a simple blue water pond background under koi/koi.gif and koi/koi.png."""
+"""Composite a simple pixel-art blue water pond under koi/koi.gif and koi/koi.png."""
 
+import random
 from pathlib import Path
 from typing import Tuple
 from PIL import Image, ImageDraw
 
 
 def create_pond_background(size: Tuple[int, int]) -> Image.Image:
-    """Create a simple blue water pond with rounded corners."""
+    """Create a simple, clean pixel-art blue water pond with rounded corners."""
     width, height = size
-    radius = max(16, min(width, height) // 10)
+    # Work at half resolution (2x2 pixel grid) to match git-koi's scale=2 pixel art
+    pw, ph = max(1, width // 2), max(1, height // 2)
+    radius = max(8, min(pw, ph) // 12)
 
-    # Subtle vertical blue water gradient
-    pond = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pond = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
     draw = ImageDraw.Draw(pond)
-    top_rgb = (46, 134, 193)     # calm medium-light pond blue
-    bottom_rgb = (23, 86, 138)   # deeper pond blue
 
-    for y in range(height):
-        t = y / max(1, height - 1)
+    # Calm, rich blue water gradient
+    top_rgb = (29, 95, 138)     # #1d5f8a
+    bottom_rgb = (20, 68, 102)  # #144466
+    for y in range(ph):
+        t = y / max(1, ph - 1)
         r = int(top_rgb[0] + (bottom_rgb[0] - top_rgb[0]) * t)
         g = int(top_rgb[1] + (bottom_rgb[1] - top_rgb[1]) * t)
         b = int(top_rgb[2] + (bottom_rgb[2] - top_rgb[2]) * t)
-        draw.line([(0, y), (width, y)], fill=(r, g, b, 255))
+        draw.line([(0, y), (pw, y)], fill=(r, g, b, 255))
 
-    # Subtle soft water highlight bands
-    highlight = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    h_draw = ImageDraw.Draw(highlight)
-    h_draw.ellipse(
-        [int(width * 0.12), int(height * 0.10), int(width * 0.65), int(height * 0.42)],
-        fill=(133, 193, 233, 35),
-    )
-    h_draw.ellipse(
-        [int(width * 0.35), int(height * 0.55), int(width * 0.88), int(height * 0.85)],
-        fill=(174, 214, 241, 25),
-    )
-    pond = Image.alpha_composite(pond, highlight)
+    # Sparse, subtle 1px-tall pixel-art water glints
+    rng = random.Random(42)
+    for _ in range(18):
+        x = rng.randint(radius, pw - radius - 10)
+        y = rng.randint(radius, ph - radius)
+        length = rng.randint(3, 8)
+        alpha = rng.randint(28, 52)
+        draw.line([(x, y), (x + length, y)], fill=(169, 214, 229, alpha))
 
-    # Rounded-corner mask so outer corners remain transparent
-    mask = Image.new("L", (width, height), 0)
+    # Rounded-corner mask
+    mask = Image.new("L", (pw, ph), 0)
     m_draw = ImageDraw.Draw(mask)
-    m_draw.rounded_rectangle([0, 0, width - 1, height - 1], radius=radius, fill=255)
-
-    # Thin subtle pond rim
-    rim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    r_draw = ImageDraw.Draw(rim)
-    r_draw.rounded_rectangle(
-        [1, 1, width - 2, height - 2],
-        radius=radius,
-        outline=(133, 193, 233, 90),
-        width=2,
-    )
-    pond = Image.alpha_composite(pond, rim)
+    m_draw.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=radius, fill=255)
     pond.putalpha(mask)
-    return pond
+
+    return pond.resize((width, height), Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST)
 
 
 def process_png(path: Path) -> None:
