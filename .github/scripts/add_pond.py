@@ -81,8 +81,9 @@ def create_pond_background(size: Tuple[int, int]) -> Image.Image:
 
     rng = random.Random(24071)
 
-    # Seed points for subtle Voronoi water caustics
-    seeds = [(rng.randint(0, pw - 1), rng.randint(0, ph - 1)) for _ in range(28)]
+    # Seed points for subtle Voronoi water caustics (scaled by aspect ratio)
+    num_seeds = max(28, int(28 * (pw / max(1, ph))))
+    seeds = [(rng.randint(0, pw - 1), rng.randint(0, ph - 1)) for _ in range(num_seeds)]
 
     pond = Image.new("RGBA", (pw, ph), (0, 0, 0, 255))
     pixels = pond.load()
@@ -121,10 +122,10 @@ def create_pond_background(size: Tuple[int, int]) -> Image.Image:
             pixels[x, y] = (r, g, b, 255)
 
     # Lily pads near edges/corners, leaving center open for the koi
-    _draw_lily_pad(pond, int(pw * 0.14), int(ph * 0.12), int(min(pw, ph) * 0.14), 0.7, with_lotus=True)
-    _draw_lily_pad(pond, int(pw * 0.16), int(ph * 0.80), int(min(pw, ph) * 0.18), 1.1, with_lotus=True)
-    _draw_lily_pad(pond, int(pw * 0.90), int(ph * 0.24), int(min(pw, ph) * 0.16), 2.4, with_lotus=False)
-    _draw_lily_pad(pond, int(pw * 0.86), int(ph * 0.86), int(min(pw, ph) * 0.15), 3.7, with_lotus=False)
+    _draw_lily_pad(pond, int(pw * 0.08), int(ph * 0.14), int(min(pw, ph) * 0.15), 0.7, with_lotus=True)
+    _draw_lily_pad(pond, int(pw * 0.10), int(ph * 0.80), int(min(pw, ph) * 0.19), 1.1, with_lotus=True)
+    _draw_lily_pad(pond, int(pw * 0.92), int(ph * 0.24), int(min(pw, ph) * 0.17), 2.4, with_lotus=False)
+    _draw_lily_pad(pond, int(pw * 0.90), int(ph * 0.86), int(min(pw, ph) * 0.16), 3.7, with_lotus=False)
 
     # Tiny floating duckweed clusters near the edges
     d_draw = ImageDraw.Draw(pond)
