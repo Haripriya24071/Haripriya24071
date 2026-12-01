@@ -162,7 +162,6 @@ I like environments where I can **build, break things, learn quickly, and ship s
 <img src="https://raw.githubusercontent.com/Haripriya24071/Haripriya24071/main/koi/koi.gif" alt="Git Koi" width="100%" />
 
 </div>
----
 
 <div align="center">
 
