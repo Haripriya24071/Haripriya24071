@@ -155,15 +155,11 @@ def _composite_koi_on_pond(
     fg: Image.Image,
     cx: float = 0.5,
     cy: float = 0.5,
-    angle_deg: float = 0.0,
 ) -> Image.Image:
-    """Scale, smoothly rotate, and place the top-down koi at normalized (cx, cy)."""
-    target_h = int(bg.height * 0.72)
+    """Scale and place the koi frame at normalized (cx, cy) on the pond."""
+    target_h = int(bg.height * 0.78)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
-    rot_resample = Image.Resampling.BILINEAR if hasattr(Image, "Resampling") else Image.BILINEAR
     fg_scaled = fg.resize((target_h, target_h), resample)
-    if abs(angle_deg) > 0.5:
-        fg_scaled = fg_scaled.rotate(angle_deg, resample=rot_resample, expand=True)
     canvas = bg.copy()
     paste_x = int(bg.width * cx - fg_scaled.width / 2)
     paste_y = int(bg.height * cy - fg_scaled.height / 2)
@@ -171,16 +167,11 @@ def _composite_koi_on_pond(
     return canvas
 
 
-def _swim_pose(t: float) -> Tuple[float, float, float]:
-    """Return normalized (cx, cy, angle_deg) for a smooth, lazy oval swim around the pond."""
-    tau = 2.0 * math.pi
-    phase = tau * t
-    cx = 0.50 + 0.22 * math.cos(phase)
-    cy = 0.50 + 0.11 * math.sin(phase)
-    dx = -0.22 * math.sin(phase) * POND_SIZE[0]
-    dy = 0.11 * math.cos(phase) * POND_SIZE[1]
-    angle_deg = -math.degrees(math.atan2(dy, dx))
-    return cx, cy, angle_deg
+def _swim_pose(t: float) -> Tuple[float, float]:
+    """Glide smoothly left-to-right across the pond, matching the koi's natural tail wiggle."""
+    cx = -0.16 + 1.32 * t
+    cy = 0.50 + 0.04 * math.sin(2.0 * math.pi * t)
+    return cx, cy
 
 
 def process_png(path: Path) -> None:
@@ -213,8 +204,8 @@ def process_gif(path: Path) -> None:
             dur = img.info.get("duration", 70) * step
             durations.append(max(40, dur))
             fg = img.convert("RGBA")
-            cx, cy, angle_deg = _swim_pose(idx / max(1, total))
-            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy, angle_deg=angle_deg)
+            cx, cy = _swim_pose(idx / max(1, total))
+            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy)
             rgba_frames.append(composited.convert("RGB"))
 
         if rgba_frames:
