@@ -182,7 +182,7 @@ def _composite_koi_on_pond(
     with_ripples: bool = True,
 ) -> Image.Image:
     """Scale, smoothly orient, add water ripples, and place the koi inside the pond."""
-    target_h = int(bg.height * 0.56)
+    target_h = int(bg.height * 0.52)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
     rot_resample = Image.Resampling.BICUBIC if hasattr(Image, "Resampling") else Image.BICUBIC
     fg_scaled = fg.resize((target_h, target_h), resample)
@@ -196,14 +196,16 @@ def _composite_koi_on_pond(
 
 
 def _swim_pose(t: float) -> Tuple[float, float, float]:
-    """Wide, smooth circular/oval swim around the pond near the lily pads."""
+    """True pixel-space circle around the pond so the koi turns smoothly at constant speed."""
     tau = 2.0 * math.pi
     phase = tau * t
-    rx, ry = 0.34, 0.30
+    r_px = 96.0
+    rx = r_px / POND_SIZE[0]
+    ry = r_px / POND_SIZE[1]
     cx = 0.50 + rx * math.cos(phase)
     cy = 0.50 + ry * math.sin(phase)
-    dx = -rx * math.sin(phase) * POND_SIZE[0]
-    dy = ry * math.cos(phase) * POND_SIZE[1]
+    dx = -r_px * math.sin(phase)
+    dy = r_px * math.cos(phase)
     angle_deg = -math.degrees(math.atan2(dy, dx))
     return cx, cy, angle_deg
 
