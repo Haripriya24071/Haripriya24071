@@ -2,21 +2,21 @@
 
 <img src="assets/summer-swing.gif" alt="Summer Lakeside Swing" width="100%" />
 
-<br/>
-
-<h1>R Hari Priya</h1>
+<h3>R Hari Priya</h3>
 
 <img src="assets/typing.svg" alt="CSE AI Engineering Student • Building AI Systems & Developer Tools" width="700" />
 
-<br/><br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FF2D78?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/haripriya-tech/)
+<p>
+<a href="https://www.linkedin.com/in/haripriya-tech/"><img src="https://img.shields.io/badge/LinkedIn-2D6A4F?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 &nbsp;
-[![GitHub](https://img.shields.io/badge/GitHub-0D0D0D?style=flat-square&logo=github&logoColor=white)](https://github.com/Haripriya24071)
+<a href="https://github.com/Haripriya24071"><img src="https://img.shields.io/badge/GitHub-1B4332?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
 &nbsp;
-[![Location](https://img.shields.io/badge/_Bangalore-1a1a2e?style=flat-square&logoColor=white)](#)
+<a href="#"><img src="https://img.shields.io/badge/Bangalore-2D6A4F?style=flat-square&logoColor=white" alt="Bangalore" /></a>
 &nbsp;
-[![Views](https://komarev.com/ghpvc/?username=Haripriya24071&color=FF2D78&style=flat-square&label=profile+views)](https://github.com/Haripriya24071)
+<img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
+<a href="https://github.com/Haripriya24071"><img src="https://komarev.com/ghpvc/?username=Haripriya24071&color=2D6A4F&style=flat-square&label=profile+views" alt="Views" /></a>
+<img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
+</p>
 
 </div>
 
