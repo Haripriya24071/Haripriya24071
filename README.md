@@ -6,7 +6,8 @@
 
 <h1>R Hari Priya</h1>
 <img src="https://readme-typing-svg.demolab.com?font=Nunito&weight=700&size=20&pause=1000&color=FF2D78&center=true&vCenter=true&width=700&lines=CSE+AI+Engineering+Student+%F0%9F%8E%93;Building+AI+Systems+%26+Developer+Tools;LLMs+%E2%80%A2+RAG+%E2%80%A2+AI+Automation+%E2%80%A2+Computer+Vision;Hackathon+Finalist+%F0%9F%8F%86+%E2%80%A2+Always+Building" />
-<br/><br/>
+<br/>
+<br/>
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-FF2D78?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/haripriya-tech/)
 &nbsp;
 [![GitHub](https://img.shields.io/badge/GitHub-0D0D0D?style=flat-square&logo=github&logoColor=white)](https://github.com/Haripriya24071)
