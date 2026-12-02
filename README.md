@@ -42,9 +42,31 @@ Currently open to **MANG ,software engineering and AI/ML internship** opportunit
 
 ##  Tech Stack :
 
+| Category | Technologies |
+|:---|:---|
+| **Languages** | Python · C++ · Java · JavaScript · TypeScript · SQL · HTML · CSS |
+| **Core CS** | **Data Structures & Algorithms (DSA)** · **Object-Oriented Programming (OOP)** · **DBMS** · **Operating Systems** · **Computer Networks** |
+| **AI / ML** | RAG · LLM Applications · AI Automation · Computer Vision · LangChain · FAISS · OpenCV |
+| **Backend** | FastAPI · Flask · REST APIs · Node.js |
+| **Frontend** | React · TypeScript · Tailwind CSS |
+| **Databases** | PostgreSQL · MySQL · MongoDB · Redis |
+| **Tools** | Git · GitHub · VS Code · Docker · Linux |
+
+<br/>
+
 <div align="center">
 
-<img src="assets/tech-stack.svg" alt="Tech Stack — RPG Skill Inventory" width="100%" />
+<img src="https://skillicons.dev/icons?i=python,cpp,java,javascript,typescript,html,css,react,fastapi,flask,postgres,mongodb,mysql,redis,git,github,docker,linux&theme=dark&perline=9" />
+
+<br/><br/>
+
+![RAG](https://img.shields.io/badge/RAG%20Pipelines-FF2D78?style=flat-square)
+![LLM Applications](https://img.shields.io/badge/LLM%20Applications-c026d3?style=flat-square)
+![AI Automation](https://img.shields.io/badge/AI%20Automation-7c3aed?style=flat-square)
+![Computer Vision](https://img.shields.io/badge/Computer%20Vision-9333ea?style=flat-square)
+![Data Structures & Algorithms](https://img.shields.io/badge/DSA-FF2D78?style=flat-square)
+![OOP](https://img.shields.io/badge/OOP-c026d3?style=flat-square)
+![SQL](https://img.shields.io/badge/SQL-7c3aed?style=flat-square)
 
 </div>
 
