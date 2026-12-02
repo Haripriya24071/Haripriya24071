@@ -182,7 +182,7 @@ def _composite_koi_on_pond(
     with_ripples: bool = True,
 ) -> Image.Image:
     """Scale, smoothly orient, add water ripples, and place the koi inside the pond."""
-    target_h = int(bg.height * 0.65)
+    target_h = int(bg.height * 0.56)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
     rot_resample = Image.Resampling.BICUBIC if hasattr(Image, "Resampling") else Image.BICUBIC
     fg_scaled = fg.resize((target_h, target_h), resample)
@@ -195,14 +195,59 @@ def _composite_koi_on_pond(
     return canvas
 
 
+# Closed Catmull-Rom waypoints exploring near all lily pads and across the pond
+_POND_WAYPOINTS = [
+    (0.22, 0.26),  # near top-left lotus/lily pad
+    (0.48, 0.20),  # upper sunlit water
+    (0.78, 0.28),  # near top-right lily pad
+    (0.82, 0.68),  # near bottom-right lily pad
+    (0.58, 0.78),  # lower pond
+    (0.38, 0.48),  # weaving through center
+    (0.20, 0.74),  # near bottom-left lotus/lily pad
+    (0.16, 0.46),  # left edge back toward top-left
+]
+
+
 def _swim_pose(t: float) -> Tuple[float, float, float]:
-    """Natural wandering pond loop that stays inside the canvas and slows on turns."""
-    tau = 2.0 * math.pi
-    phase = tau * t
-    cx = 0.50 + 0.24 * math.sin(phase) + 0.04 * math.sin(2.0 * phase)
-    cy = 0.50 - 0.15 * math.cos(phase) + 0.05 * math.sin(3.0 * phase)
-    dx = (0.24 * math.cos(phase) + 0.08 * math.cos(2.0 * phase)) * POND_SIZE[0]
-    dy = (0.15 * math.sin(phase) + 0.15 * math.cos(3.0 * phase)) * POND_SIZE[1]
+    """Smooth closed Catmull-Rom tour visiting near the leaves and all around the pond."""
+    pts = _POND_WAYPOINTS
+    n = len(pts)
+    s = (t % 1.0) * n
+    i = int(s) % n
+    u = s - int(s)
+
+    p0 = pts[(i - 1) % n]
+    p1 = pts[i]
+    p2 = pts[(i + 1) % n]
+    p3 = pts[(i + 2) % n]
+
+    u2 = u * u
+    u3 = u2 * u
+
+    cx = 0.5 * (
+        (2.0 * p1[0])
+        + (-p0[0] + p2[0]) * u
+        + (2.0 * p0[0] - 5.0 * p1[0] + 4.0 * p2[0] - p3[0]) * u2
+        + (-p0[0] + 3.0 * p1[0] - 3.0 * p2[0] + p3[0]) * u3
+    )
+    cy = 0.5 * (
+        (2.0 * p1[1])
+        + (-p0[1] + p2[1]) * u
+        + (2.0 * p0[1] - 5.0 * p1[1] + 4.0 * p2[1] - p3[1]) * u2
+        + (-p0[1] + 3.0 * p1[1] - 3.0 * p2[1] + p3[1]) * u3
+    )
+
+    dx = 0.5 * (
+        (-p0[0] + p2[0])
+        + 2.0 * (2.0 * p0[0] - 5.0 * p1[0] + 4.0 * p2[0] - p3[0]) * u
+        + 3.0 * (-p0[0] + 3.0 * p1[0] - 3.0 * p2[0] + p3[0]) * u2
+    ) * POND_SIZE[0]
+    dy = 0.5 * (
+        (-p0[1] + p2[1])
+        + 2.0 * (2.0 * p0[1] - 5.0 * p1[1] + 4.0 * p2[1] - p3[1]) * u
+        + 3.0 * (-p0[1] + 3.0 * p1[1] - 3.0 * p2[1] + p3[1]) * u2
+    ) * POND_SIZE[1]
+
     angle_deg = -math.degrees(math.atan2(dy, dx))
     return cx, cy, angle_deg
 
@@ -223,8 +268,8 @@ def process_gif(path: Path) -> None:
     with Image.open(path) as img:
         bg = create_pond_background(POND_SIZE)
         n_frames = getattr(img, "n_frames", 1)
-        # Keep <= 45 frames so the GIF stays lightweight and loads fast on GitHub
-        step = 2 if n_frames > 45 else 1
+        # Keep up to 60 frames at ~95ms so the pond tour is smooth and still lightweight
+        step = 2 if n_frames > 90 else 1
         selected = list(range(0, n_frames, step))
         total = len(selected)
 
@@ -234,8 +279,8 @@ def process_gif(path: Path) -> None:
 
         for idx, frame_idx in enumerate(selected):
             img.seek(frame_idx)
-            dur = img.info.get("duration", 70) * step
-            durations.append(max(40, dur))
+            dur = max(85, img.info.get("duration", 70) * step)
+            durations.append(dur)
             fg = img.convert("RGBA")
             t = idx / max(1, total)
             cx, cy, angle_deg = _swim_pose(t)
