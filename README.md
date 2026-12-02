@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/summer-swing.gif" alt="Summer Lakeside Swing" width="560" />
+<img src="assets/summer-swing.gif" alt="Summer Lakeside Swing" width="100%" />
 
 <br/>
 
