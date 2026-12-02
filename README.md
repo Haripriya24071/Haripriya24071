@@ -2,25 +2,27 @@
 
 <img src="assets/summer-swing.gif" alt="Summer Lakeside Swing" width="100%" />
 
-<h3>R Hari Priya</h3>
+<h1>R Hari Priya</h1>
 
 <img src="assets/typing.svg" alt="CSE AI Engineering Student • Building AI Systems & Developer Tools" width="700" />
 
+<br/>
+
 <p>
+<img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
+&nbsp;
 <a href="https://www.linkedin.com/in/haripriya-tech/"><img src="https://img.shields.io/badge/LinkedIn-2D6A4F?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 &nbsp;
 <a href="https://github.com/Haripriya24071"><img src="https://img.shields.io/badge/GitHub-1B4332?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
 &nbsp;
 <a href="#"><img src="https://img.shields.io/badge/Bangalore-2D6A4F?style=flat-square&logoColor=white" alt="Bangalore" /></a>
 &nbsp;
-<img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
 <a href="https://github.com/Haripriya24071"><img src="https://komarev.com/ghpvc/?username=Haripriya24071&color=2D6A4F&style=flat-square&label=profile+views" alt="Views" /></a>
+&nbsp;
 <img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
 </p>
 
 </div>
-
-<br/>
 
 ---
 
