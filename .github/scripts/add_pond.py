@@ -181,10 +181,10 @@ def _composite_koi_on_pond(
     t: float = 0.0,
     with_ripples: bool = True,
 ) -> Image.Image:
-    """Scale, gently yaw, add water ripples, and place the koi at (cx, cy)."""
-    target_h = int(bg.height * 0.80)
+    """Scale, smoothly orient, add water ripples, and place the koi inside the pond."""
+    target_h = int(bg.height * 0.65)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
-    rot_resample = Image.Resampling.BILINEAR if hasattr(Image, "Resampling") else Image.BILINEAR
+    rot_resample = Image.Resampling.BICUBIC if hasattr(Image, "Resampling") else Image.BICUBIC
     fg_scaled = fg.resize((target_h, target_h), resample)
     if abs(angle_deg) > 0.3:
         fg_scaled = fg_scaled.rotate(angle_deg, resample=rot_resample, expand=True)
@@ -196,13 +196,14 @@ def _composite_koi_on_pond(
 
 
 def _swim_pose(t: float) -> Tuple[float, float, float]:
-    """Gentle, organic hovering drift in the open pond with subtle nose yaw (no sliding)."""
+    """Natural wandering pond loop that stays inside the canvas and slows on turns."""
     tau = 2.0 * math.pi
     phase = tau * t
-    cx = 0.50 + 0.055 * math.sin(phase)
-    cy = 0.50 + 0.035 * math.sin(2.0 * phase)
-    # Subtle natural nose sway (+/- 7 deg) synchronized with the gentle drift
-    angle_deg = -7.0 * math.cos(2.0 * phase)
+    cx = 0.50 + 0.24 * math.sin(phase) + 0.04 * math.sin(2.0 * phase)
+    cy = 0.50 - 0.15 * math.cos(phase) + 0.05 * math.sin(3.0 * phase)
+    dx = (0.24 * math.cos(phase) + 0.08 * math.cos(2.0 * phase)) * POND_SIZE[0]
+    dy = (0.15 * math.sin(phase) + 0.15 * math.cos(3.0 * phase)) * POND_SIZE[1]
+    angle_deg = -math.degrees(math.atan2(dy, dx))
     return cx, cy, angle_deg
 
 
