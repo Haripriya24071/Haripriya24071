@@ -150,28 +150,60 @@ def create_pond_background(size: Tuple[int, int]) -> Image.Image:
 POND_SIZE = (768, 288)
 
 
+def _draw_koi_ripples(canvas: Image.Image, cx: float, cy: float, t: float) -> Image.Image:
+    """Draw subtle, expanding water ripple rings around the koi so it feels immersed."""
+    overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    px = int(canvas.width * cx)
+    py = int(canvas.height * cy)
+
+    # Two staggered, gently expanding elliptical water rings
+    for offset in (0.0, 0.5):
+        age = (t + offset) % 1.0
+        rx = int(38 + age * 55)
+        ry = int(16 + age * 24)
+        alpha = int(75 * (1.0 - age) ** 1.4)
+        if alpha > 4:
+            draw.ellipse(
+                [px - rx, py - ry, px + rx, py + ry],
+                outline=(210, 255, 245, alpha),
+                width=2,
+            )
+    return Image.alpha_composite(canvas, overlay)
+
+
 def _composite_koi_on_pond(
     bg: Image.Image,
     fg: Image.Image,
     cx: float = 0.5,
     cy: float = 0.5,
+    angle_deg: float = 0.0,
+    t: float = 0.0,
+    with_ripples: bool = True,
 ) -> Image.Image:
-    """Scale and place the koi frame at normalized (cx, cy) on the pond."""
-    target_h = int(bg.height * 0.78)
+    """Scale, gently yaw, add water ripples, and place the koi at (cx, cy)."""
+    target_h = int(bg.height * 0.80)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
+    rot_resample = Image.Resampling.BILINEAR if hasattr(Image, "Resampling") else Image.BILINEAR
     fg_scaled = fg.resize((target_h, target_h), resample)
-    canvas = bg.copy()
+    if abs(angle_deg) > 0.3:
+        fg_scaled = fg_scaled.rotate(angle_deg, resample=rot_resample, expand=True)
+    canvas = _draw_koi_ripples(bg, cx, cy, t) if with_ripples else bg.copy()
     paste_x = int(bg.width * cx - fg_scaled.width / 2)
     paste_y = int(bg.height * cy - fg_scaled.height / 2)
     canvas.paste(fg_scaled, (paste_x, paste_y), fg_scaled)
     return canvas
 
 
-def _swim_pose(t: float) -> Tuple[float, float]:
-    """Glide smoothly left-to-right across the pond, matching the koi's natural tail wiggle."""
-    cx = -0.16 + 1.32 * t
-    cy = 0.50 + 0.04 * math.sin(2.0 * math.pi * t)
-    return cx, cy
+def _swim_pose(t: float) -> Tuple[float, float, float]:
+    """Gentle, organic hovering drift in the open pond with subtle nose yaw (no sliding)."""
+    tau = 2.0 * math.pi
+    phase = tau * t
+    cx = 0.50 + 0.055 * math.sin(phase)
+    cy = 0.50 + 0.035 * math.sin(2.0 * phase)
+    # Subtle natural nose sway (+/- 7 deg) synchronized with the gentle drift
+    angle_deg = -7.0 * math.cos(2.0 * phase)
+    return cx, cy, angle_deg
 
 
 def process_png(path: Path) -> None:
@@ -180,7 +212,7 @@ def process_png(path: Path) -> None:
     with Image.open(path) as img:
         fg = img.convert("RGBA")
         bg = create_pond_background(POND_SIZE)
-        out = _composite_koi_on_pond(bg, fg)
+        out = _composite_koi_on_pond(bg, fg, with_ripples=False)
         out.save(path, format="PNG")
 
 
@@ -204,8 +236,9 @@ def process_gif(path: Path) -> None:
             dur = img.info.get("duration", 70) * step
             durations.append(max(40, dur))
             fg = img.convert("RGBA")
-            cx, cy = _swim_pose(idx / max(1, total))
-            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy)
+            t = idx / max(1, total)
+            cx, cy, angle_deg = _swim_pose(t)
+            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy, angle_deg=angle_deg, t=t)
             rgba_frames.append(composited.convert("RGB"))
 
         if rgba_frames:
