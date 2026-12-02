@@ -156,13 +156,18 @@ def _composite_koi_on_pond(
     cx: float = 0.5,
     cy: float = 0.5,
     angle_deg: float = 0.0,
+    flip_x: bool = False,
 ) -> Image.Image:
-    """Scale, rotate, and place the koi frame at normalized (cx, cy) on the pond."""
+    """Scale, orient naturally, and place the koi frame at normalized (cx, cy) on the pond."""
     target_h = int(bg.height * 0.85)
     resample = Image.Resampling.NEAREST if hasattr(Image, "Resampling") else Image.NEAREST
+    rot_resample = Image.Resampling.BILINEAR if hasattr(Image, "Resampling") else Image.BILINEAR
     fg_scaled = fg.resize((target_h, target_h), resample)
-    if angle_deg != 0.0:
-        fg_scaled = fg_scaled.rotate(angle_deg, resample=resample, expand=True)
+    if flip_x:
+        flip_mode = Image.Transpose.FLIP_LEFT_RIGHT if hasattr(Image, "Transpose") else Image.FLIP_LEFT_RIGHT
+        fg_scaled = fg_scaled.transpose(flip_mode)
+    if abs(angle_deg) > 0.5:
+        fg_scaled = fg_scaled.rotate(angle_deg, resample=rot_resample, expand=True)
     canvas = bg.copy()
     paste_x = int(bg.width * cx - fg_scaled.width / 2)
     paste_y = int(bg.height * cy - fg_scaled.height / 2)
@@ -170,17 +175,20 @@ def _composite_koi_on_pond(
     return canvas
 
 
-def _swim_pose(t: float) -> Tuple[float, float, float]:
-    """Return normalized (cx, cy, angle_deg) along a smooth figure-8 pond path."""
+def _swim_pose(t: float) -> Tuple[float, float, float, bool]:
+    """Return normalized (cx, cy, tilt_deg, flip_x) for a gentle, natural fish swim."""
     tau = 2.0 * math.pi
     phase = tau * t
-    cx = 0.50 + 0.24 * math.sin(phase)
-    cy = 0.50 + 0.14 * math.sin(2.0 * phase)
-    # Velocity vector in pixel aspect ratio (768x288) to orient the koi along its path
-    dx = 0.24 * math.cos(phase) * POND_SIZE[0]
-    dy = 0.28 * math.cos(2.0 * phase) * POND_SIZE[1]
-    angle_deg = -math.degrees(math.atan2(dy, dx))
-    return cx, cy, angle_deg
+    cx = 0.50 + 0.18 * math.sin(phase)
+    cy = 0.50 + 0.07 * math.sin(2.0 * phase)
+    dx = 0.18 * math.cos(phase) * POND_SIZE[0]
+    dy = 0.14 * math.cos(2.0 * phase) * POND_SIZE[1]
+    flip_x = dx < 0
+    # Gentle pitch tilt (+/- 14 deg) instead of full 360-degree spinning
+    tilt = math.degrees(math.atan2(dy, abs(dx) + 1e-6))
+    tilt = max(-14.0, min(14.0, tilt))
+    angle_deg = tilt if flip_x else -tilt
+    return cx, cy, angle_deg, flip_x
 
 
 def process_png(path: Path) -> None:
@@ -213,8 +221,8 @@ def process_gif(path: Path) -> None:
             dur = img.info.get("duration", 70) * step
             durations.append(max(40, dur))
             fg = img.convert("RGBA")
-            cx, cy, angle_deg = _swim_pose(idx / max(1, total))
-            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy, angle_deg=angle_deg)
+            cx, cy, angle_deg, flip_x = _swim_pose(idx / max(1, total))
+            composited = _composite_koi_on_pond(bg, fg, cx=cx, cy=cy, angle_deg=angle_deg, flip_x=flip_x)
             rgba_frames.append(composited.convert("RGB"))
 
         if rgba_frames:

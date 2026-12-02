@@ -5,8 +5,11 @@
 <br/>
 
 <h1>R Hari Priya</h1>
+
 <img src="assets/typing.svg" alt="CSE AI Engineering Student • Building AI Systems & Developer Tools" width="700" />
+
 <br/><br/>
+
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-FF2D78?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/haripriya-tech/)
 &nbsp;
 [![GitHub](https://img.shields.io/badge/GitHub-0D0D0D?style=flat-square&logo=github&logoColor=white)](https://github.com/Haripriya24071)
