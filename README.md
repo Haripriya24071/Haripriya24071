@@ -74,7 +74,7 @@ Currently open to **MANG ,software engineering and AI/ML internship** opportunit
 
 ---
 
-##  Projects
+##  Projects :
 
 | | Project | Type | Description | Tech Stack |
 |:---:|:---|:---:|:---|:---|
