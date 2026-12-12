@@ -2,7 +2,7 @@
 
 <img src="assets/summer-swing.gif" alt="Summer Lakeside Swing" width="100%" />
 
-<img src="assets/name.svg" alt="R Hari Priya" height="44" />
+<img src="assets/name.svg" alt="R . Hari Priya" height="44" />
 
 <img src="assets/typing.svg" alt="CSE AI Engineering Student • Building AI Systems & Developer Tools" width="700" />
 
