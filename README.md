@@ -9,7 +9,7 @@
 <br/>
 
 <p>
-<img src="assets/mini-cat.png" alt="cat" height="22" align="absmiddle" />
+<img src="assets/mini-cat.png" alt="cat" height="23" align="absmiddle" />
 &nbsp;
 <a href="https://www.linkedin.com/in/haripriya-tech/"><img src="https://img.shields.io/badge/LinkedIn-2D6A4F?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 &nbsp;
